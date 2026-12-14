@@ -180,7 +180,7 @@ Usa PNG de `160 × 480` llamados `ruins.png`, `snowdin.png`, `waterfall.png`, `h
 
 - **Toby Fox, Temmie Chang y el equipo de UNDERTALE:** juego, música y arte originales.
 - **MrPowerGamerBR y los colaboradores de Butterscotch:** motor de código abierto en el que se basa este port.
-- **Daniel:** coordinación del proyecto para Windows Phone, adaptación y pruebas en dispositivos reales.
+- **Daniel:** Le dije a ChatGPT que hacer xd
 - **OpenAI ChatGPT:** asistencia de desarrollo con el port, depuración, controles, configuración y builder de APPX.
 - **SDL, ANGLE, miniaudio, stb, Selawik y los autores de las demás dependencias:** bibliotecas y herramientas utilizadas. La lista completa está en `CREDITS.md` y en los avisos de licencia incluidos.
 
