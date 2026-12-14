@@ -22,6 +22,7 @@ Microsoft, Nokia, YoYo Games or the upstream projects.
 | Selawik font 1.01 | Microsoft Corporation | SIL Open Font License 1.1; font and license included |
 | JetBrains Mono fallback font | JetBrains and contributors | SIL Open Font License 1.1; see src/default_font/OFL.txt |
 | Packager executable | Python, Tcl/Tk, PyInstaller and their contributors | Original license notices included in the builder bundle |
+| Local certificate creation | The cryptography developers, CFFI, pycparser and OpenSSL contributors | Bundled license notices; signing uses Windows APIs and does not require a signing service |
 | Development-time data inspection and early touch patching | UndertaleModTool / UnderminersTeam and contributors | https://github.com/UnderminersTeam/UndertaleModTool ; the public builder does not require or bundle it |
 
 Other upstream code in the complete source tree retains its own notices, even

@@ -44,14 +44,20 @@ it reads the user's original data.win and OGGs without modifying them.
 
 ## Rebuild the desktop builder
 
-On Windows x64 with Python 3.13, tkinter and PyInstaller 6.22.3:
+On Windows x64 with Python 3.13 and tkinter, install the pinned desktop builder
+dependencies, then run PyInstaller:
 
 ```powershell
+python -m pip install -r Butterscotch/windowsphone81/builder/requirements.txt
 python -m PyInstaller --clean --noconfirm --onefile --console --name UndertaleWPBuilder Butterscotch/windowsphone81/builder/builder.py
 ```
 
 Place the EXE beside a `runtime` folder matching the distributed builder layout.
 No compiler is needed to rebuild this Python-based packager executable.
+Builder 1.1 signs with the Windows SignerSignEx2 API and ephemeral PFX import.
+The game runner remains version 0.2.2. Signature and CodeIntegrity catalog
+creation do not require any SDK tools. Certificate creation uses cryptography;
+its sources and those of CFFI and pycparser are included under tools/signing-sources.
 For the font atlas generator, Pillow and the included Selawik font are used;
 the generated header is already supplied. No installed Windows font is needed.
 
