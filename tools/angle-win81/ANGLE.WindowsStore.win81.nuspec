@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>ANGLE.WindowsStore.win81</id>
+    <version>2.1.10</version>
+    <title>ANGLE for Windows Store (8.1)</title>
+    <authors>Microsoft</authors>
+    <owners>angle,microsoft</owners>
+    <licenseUrl>http://github.com/MSOpenTech/angle/blob/ms-win8.1/LICENSE</licenseUrl>
+    <projectUrl>http://github.com/MSOpenTech/angle/wiki</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Runs OpenGL ES content on Windows by translating OpenGL ES API calls to DirectX 11 API calls.
+Targets Windows Phone 8.1 apps and Windows 8.1 Store apps.</description>
+    <copyright>Copyright (C) 2002-2013 The ANGLE Project Authors. Portions Copyright (C) Microsoft Corporation.</copyright>
+    <tags>OpenGL ES GLES GLSL Direct3D graphics 3D</tags>
+  </metadata>
+</package>

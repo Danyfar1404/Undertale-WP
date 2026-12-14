@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/2010/manifest"
+ xmlns:m3="http://schemas.microsoft.com/appx/2014/manifest"
+ xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+ IgnorableNamespaces="m3 mp">
+ <Identity Name="Daniel.UndertaleWP.Experimental" Publisher="CN=UndertaleWPExperimental"
+   Version="0.2.2.0" ProcessorArchitecture="arm"/>
+ <mp:PhoneIdentity PhoneProductId="43ecf4d1-f7cc-4ce1-bd4c-069179b029f7"
+   PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+ <Properties>
+  <DisplayName>Undertale</DisplayName>
+  <PublisherDisplayName>Experimental port</PublisherDisplayName>
+  <Description>Experimental Butterscotch runner with locally supplied game data.</Description>
+  <Logo>Assets\StoreLogo.png</Logo>
+ </Properties>
+ <Prerequisites>
+  <OSMinVersion>6.3.1</OSMinVersion><OSMaxVersionTested>6.3.1</OSMaxVersionTested>
+  <m3:MinDeviceMemory>512MB</m3:MinDeviceMemory>
+ </Prerequisites>
+ <Resources><Resource Language="en-US"/></Resources>
+ <Dependencies>
+  <PackageDependency Name="Microsoft.VCLibs.120.00.Phone" MinVersion="12.0.30113.0"
+   Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"/>
+ </Dependencies>
+ <Applications>
+  <Application Id="App" Executable="ButterscotchWP.exe" EntryPoint="ButterscotchWP.App">
+   <m3:VisualElements DisplayName="Undertale"
+    Square150x150Logo="Assets\Logo150.png" Square44x44Logo="Assets\Logo44.png"
+    Description="Experimental Undertale runner" ForegroundText="light" BackgroundColor="#000000">
+    <m3:DefaultTile Square71x71Logo="Assets\Logo71.png"/>
+    <m3:SplashScreen Image="Assets\Splash.png" BackgroundColor="#000000"/>
+    <m3:InitialRotationPreference>
+     <m3:Rotation Preference="landscape"/><m3:Rotation Preference="landscapeFlipped"/>
+    </m3:InitialRotationPreference>
+   </m3:VisualElements>
+  </Application>
+ </Applications>
+</Package>

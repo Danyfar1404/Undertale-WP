@@ -1,0 +1,48 @@
+--- a/src/audio/wasapi/SDL_wasapi.c
++++ b/src/audio/wasapi/SDL_wasapi.c
+@@ -594,6 +594,13 @@
+ 
+     /* favor WASAPI's resampler over our own, in Win7+. */
+     if (this->spec.freq != waveformat->nSamplesPerSec) {
++#if defined(WINAPI_FAMILY) && (WINAPI_FAMILY == WINAPI_FAMILY_PHONE_APP)
++        /* WP port: keep the native endpoint clock and let SDL_AudioStream
++           resample the unchanged 44.1 kHz engine callback to that rate. */
++        SDL_Log("Phone audio rate conversion: callback=%d endpoint=%lu Hz (SDL resampler)",
++            this->spec.freq, (unsigned long)waveformat->nSamplesPerSec);
++        this->spec.freq = waveformat->nSamplesPerSec;
++#else
+         /* RATEADJUST only works with output devices in share mode, and is available in Win7 and later.*/
+         if (WIN_IsWindows7OrGreater() && !this->iscapture && (sharemode == AUDCLNT_SHAREMODE_SHARED)) {
+             streamflags |= AUDCLNT_STREAMFLAGS_RATEADJUST;
+@@ -603,6 +610,7 @@
+         else {
+             this->spec.freq = waveformat->nSamplesPerSec;  /* force sampling rate so our resampler kicks in. */
+         }
++#endif
+     }
+ 
+     streamflags |= AUDCLNT_STREAMFLAGS_EVENTCALLBACK;
+--- a/src/video/winrt/SDL_winrtvideo.cpp
++++ b/src/video/winrt/SDL_winrtvideo.cpp
+@@ -628,6 +628,21 @@
+              * ANGLE/WinRT:
+              */
+             IInspectable * coreWindowAsIInspectable = reinterpret_cast<IInspectable *>(data->coreWindow.Get());
++#if WINAPI_FAMILY == WINAPI_FAMILY_PHONE_APP
++            // Modified for this port: match the native portrait panel buffer.
++            // The game's GL presentation pass rotates into this buffer once.
++            // Without an explicit pixel size ANGLE may use the landscape DIP
++            // dimensions, causing an extra, asymmetric rescale on presentation.
++            auto properties = ref new Windows::Foundation::Collections::PropertySet();
++            properties->Insert(L"EGLNativeWindowTypeProperty", data->coreWindow.Get());
++            int pixelW = WINRT_DIPS_TO_PHYSICAL_PIXELS(data->coreWindow->Bounds.Width);
++            int pixelH = WINRT_DIPS_TO_PHYSICAL_PIXELS(data->coreWindow->Bounds.Height);
++            properties->Insert(L"EGLRenderSurfaceSizeProperty",
++                Windows::Foundation::PropertyValue::CreateSize(Windows::Foundation::Size(
++                    (float)(pixelW < pixelH ? pixelW : pixelH),
++                    (float)(pixelW > pixelH ? pixelW : pixelH))));
++            coreWindowAsIInspectable = reinterpret_cast<IInspectable *>(properties);
++#endif
+             data->egl_surface = _this->egl_data->eglCreateWindowSurface(
+                 _this->egl_data->egl_display,
+                 _this->egl_data->egl_config,
