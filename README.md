@@ -96,6 +96,56 @@ This project's license does not grant redistribution rights to UNDERTALE, transl
 
 This is an unofficial project and is not endorsed by Toby Fox, Microsoft, Nokia, YoYo Games or the upstream projects.
 
+### Building from source
+
+The source archive contains the runner fork, modified SDL sources and desktop builder code. Preserve its `Butterscotch/` and `tools/` directory layout.
+
+#### Desktop APPX builder
+
+Requirements: Windows 10/11 x64 and Python 3.13 with tkinter.
+
+Run from the extracted source archive's root:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r Butterscotch/windowsphone81/builder/requirements.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm --onefile --console --name UndertaleWPBuilder Butterscotch/windowsphone81/builder/builder.py
+```
+
+The executable will be created at `dist/UndertaleWPBuilder.exe`.
+
+Copy the complete `runtime` folder from the builder release into `dist`, beside the executable. It contains the precompiled ARM runner, manifest, icons and required audio filenames, without game files.
+
+Rebuilding the desktop builder does not require a Windows SDK. APPX signing uses Windows APIs.
+
+#### ARM game runner
+
+Rebuilding the runner requires additional legacy development tools:
+
+- Visual C++ 2013 / MSVC v120, including the x86-to-ARM compiler and ARM Store runtime libraries.
+- Windows Phone 8.1 SDK headers, libraries and Windows metadata.
+- Windows 8.1 SDK headers and ARM libraries.
+- The supplied modified SDL 2.0.8 source tree.
+- ANGLE.WindowsStore.win81 2.1.10, including its Phone ARM DLLs and import libraries.
+
+Microsoft's compiler and SDKs are not included in the source archive.
+
+Configure the toolchain paths near the beginning of `Butterscotch/windowsphone81/build.py` to match your installation or extracted tools. Place ANGLE's Phone ARM files under `tools/angle-win81/bin/Phone/ARM/`, as expected by `link.py`.
+
+From the source archive's root, run:
+
+```powershell
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/build.py engine
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/build.py sdl
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/link.py
+```
+
+The resulting executable is `build-wp81/ButterscotchWP.exe`. Replace `dist/runtime/template/ButterscotchWP.exe` with this file, then run the desktop builder to package your own game files.
+
+Use the supplied SDL sources: they contain the Phone-specific audio and display fixes.
+
+`package.py` is a private development staging helper with machine-specific paths. Use `builder/builder.py` or the rebuilt desktop executable for public packaging.
+
 ---
 
 ## Español
@@ -175,6 +225,56 @@ Para cambiar únicamente los menús del port, abre **... → idioma de la app** 
 El motor permite usar marcos según la zona, pero este proyecto no distribuye el arte original de las versiones de consola de UNDERTALE. Puedes aportar imágenes propias compatibles o imágenes que tengas permiso para utilizar.
 
 Usa PNG de `160 × 480` llamados `ruins.png`, `snowdin.png`, `waterfall.png`, `hotland.png`, `castle.png` y `truelab.png`. Los 80 píxeles de la izquierda forman el marco izquierdo y los otros 80 forman el derecho. Las zonas sin imagen quedan negras. Selecciona la carpeta en el builder y activa los marcos por zona en la configuración de la app.
+
+### Compilar desde el código fuente
+
+El archivo de código fuente contiene el motor modificado, las fuentes de SDL modificadas y el código del builder de escritorio. Conserva su estructura de carpetas `Butterscotch/` y `tools/`.
+
+#### Builder de APPX para escritorio
+
+Requisitos: Windows 10/11 de 64 bits y Python 3.13 con tkinter.
+
+Ejecuta desde la raíz del archivo de código fuente extraído:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r Butterscotch/windowsphone81/builder/requirements.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm --onefile --console --name UndertaleWPBuilder Butterscotch/windowsphone81/builder/builder.py
+```
+
+El ejecutable se creará en `dist/UndertaleWPBuilder.exe`.
+
+Copia la carpeta `runtime` completa de la versión publicada del builder dentro de `dist`, junto al ejecutable. Contiene el motor ARM precompilado, manifiesto, iconos y nombres de los archivos de audio necesarios, sin archivos del juego.
+
+Reconstruir el builder de escritorio no requiere un SDK de Windows. La firma de APPX utiliza las API de Windows.
+
+#### Motor del juego para ARM
+
+Reconstruir el motor requiere herramientas antiguas adicionales:
+
+- Visual C++ 2013 / MSVC v120, incluido el compilador de x86 a ARM y las bibliotecas ARM de ejecución para Store.
+- Cabeceras, bibliotecas y metadatos de Windows del SDK de Windows Phone 8.1.
+- Cabeceras y bibliotecas ARM del SDK de Windows 8.1.
+- Las fuentes modificadas de SDL 2.0.8 incluidas.
+- ANGLE.WindowsStore.win81 2.1.10, incluidas sus DLL y bibliotecas de enlace para Phone ARM.
+
+El compilador y los SDK de Microsoft no están incluidos en el archivo de código fuente.
+
+Configura las rutas al principio de `Butterscotch/windowsphone81/build.py` según tu instalación o las herramientas extraídas. Coloca los archivos Phone ARM de ANGLE en `tools/angle-win81/bin/Phone/ARM/`, como espera `link.py`.
+
+Desde la raíz del código fuente, ejecuta:
+
+```powershell
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/build.py engine
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/build.py sdl
+.\.venv\Scripts\python.exe Butterscotch/windowsphone81/link.py
+```
+
+El resultado será `build-wp81/ButterscotchWP.exe`. Reemplaza `dist/runtime/template/ButterscotchWP.exe` por ese archivo y ejecuta el builder de escritorio para empaquetar tus propios archivos del juego.
+
+Utiliza las fuentes de SDL incluidas: contienen las correcciones de audio y pantalla para Phone.
+
+`package.py` es una herramienta interna de preparación con rutas específicas del equipo de desarrollo. Para el empaquetado público, utiliza `builder/builder.py` o el ejecutable de escritorio reconstruido.
 
 ### Créditos y licencia
 
