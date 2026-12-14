@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+build-wp81/
+dist/
+*.pfx
+*.p12
+*.key
+*.appx
+data.win
+*.ogg
