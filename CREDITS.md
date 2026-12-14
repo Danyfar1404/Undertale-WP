@@ -5,8 +5,8 @@ Microsoft, Nokia, YoYo Games or the upstream projects.
 
 | Component | Credit | License / source |
 | --- | --- | --- |
-| Windows Phone adaptation, device testing and project coordination | Daniel | Port changes distributed under AGPL-3.0 with Butterscotch |
-| Coding assistance | ChatGPT / OpenAI (optional acknowledgement) | Assistance does not replace upstream credits or licenses |
+| Device testing | Daniel | Port changes distributed under AGPL-3.0 with Butterscotch |
+| Code | ChatGPT | Assistance does not replace upstream credits or licenses |
 | Butterscotch runner | MrPowerGamerBR and all Butterscotch contributors | AGPL-3.0; https://github.com/ButterscotchRunner/Butterscotch |
 | SDL 2.0.8 | Sam Lantinga and SDL contributors | zlib license; modified source included, including WASAPI and orientation changes |
 | ANGLE 2.1.10 for Windows Store / Phone | The ANGLE Project Authors and Microsoft | BSD-style license; original LICENSE, AUTHORS and CONTRIBUTORS included |
